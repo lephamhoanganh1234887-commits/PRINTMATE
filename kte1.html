@@ -63,7 +63,7 @@
         <button onclick="showPage('about')" class="nav-link text-[#777B91] hover:text-[#20243A]" data-page="about">Giới thiệu</button>
         <button onclick="showPage('contact')" class="nav-link text-[#777B91] hover:text-[#20243A]" data-page="contact">Liên hệ</button>
         <button onclick="showPage('admin')" class="nav-link text-[#777B91] hover:text-[#20243A]" data-page="admin">Admin</button>
-        <button onclick="showPage('order')" class="grad-primary rounded-2xl px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition hover:scale-105 active:scale-95">ĐẶT IN NGAY</button>
+        <button id="hdr-cta-btn" onclick="showPage('order')" class="grad-primary rounded-2xl px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition hover:scale-105 active:scale-95">ĐẶT IN NGAY</button>
       </nav>
 
       <button onclick="toggleMobileMenu()" class="rounded-xl border-2 border-[#20243A] bg-white p-2 lg:hidden" aria-label="Menu">
@@ -80,6 +80,12 @@
       <button onclick="showPage('contact');toggleMobileMenu()" class="block w-full text-left py-1.5">Liên hệ</button>
       <button onclick="showPage('admin');toggleMobileMenu()" class="block w-full text-left py-1.5">Quản trị Admin</button>
       <button onclick="showPage('order');toggleMobileMenu()" class="grad-primary w-full rounded-xl py-3 text-white font-extrabold">ĐẶT IN NGAY</button>
+    </div>
+
+    <!-- Banner cảnh báo toàn trang khi máy in đang bảo trì -->
+    <div id="maintenance-banner" class="hidden border-y-2 border-[#20243A] bg-[#FDE68A] px-4 py-2.5 text-center text-xs font-extrabold text-[#20243A]">
+      <span>🛠️ <span id="mb-msg">HỆ THỐNG ĐANG BẢO TRÌ MÁY IN – Tạm ngừng tiếp nhận tài liệu mới.</span></span>
+      <span id="mb-eta" class="hidden ml-2 rounded-lg bg-[#20243A] px-2.5 py-0.5 text-[11px] text-white"></span>
     </div>
   </header>
 
@@ -108,7 +114,7 @@
         <div class="relative flex justify-center">
           <div class="relative w-full max-w-md rounded-[36px] border-2 border-[#20243A] bg-gradient-to-br from-[#C4B5FD]/35 via-white to-[#FBCFE8]/45 p-8 shadow-[10px_10px_0_#5865F2]">
             <span class="absolute -top-4 -left-4 rounded-2xl border-2 border-[#20243A] bg-[#FDE68A] px-3 py-1 text-xs font-black shadow-[3px_3px_0_#20243A]">⭐ GEN Z 2026</span>
-            <span class="absolute -bottom-4 right-6 rounded-2xl border-2 border-[#20243A] bg-[#A7F3D0] px-3 py-1 text-xs font-black shadow-[3px_3px_0_#20243A]">⚡ HỖ TRỢ VIETQR MB BANK</span>
+            <span id="home-printer-status-badge" class="absolute -bottom-4 right-6 rounded-2xl border-2 border-[#20243A] bg-[#A7F3D0] px-3 py-1 text-xs font-black shadow-[3px_3px_0_#20243A]">🟢 MÁY IN SẴN SÀNG</span>
             <div class="animate-float-soft mx-auto w-56 rounded-2xl border-2 border-[#20243A] bg-white p-4 shadow-lg">
               <div class="flex items-center justify-between text-xs font-black text-[#5865F2]"><span>📄 De_cuong_12.docx</span><span class="rounded bg-[#FBCFE8] px-1.5 py-0.5 text-[10px] text-[#20243A]">DOCX</span></div>
               <div class="mt-2.5 h-2 w-4/5 rounded-full bg-[#C4B5FD]"></div><div class="mt-1.5 h-2 w-3/5 rounded-full bg-[#A7F3D0]"></div><div class="mt-1.5 h-2 w-2/3 rounded-full bg-[#FDE68A]"></div>
@@ -171,6 +177,23 @@
 
     <!-- ==================== 2. TRANG ĐẶT IN ==================== -->
     <section id="page-order" class="page-view hidden mx-auto max-w-7xl px-4 py-10 space-y-8">
+      <!-- Màn hình Khóa đặt đơn khi Máy in đang bảo trì -->
+      <div id="order-maintenance-lock" class="hidden mx-auto max-w-2xl">
+        <div class="neo-card rounded-[32px] bg-[#FFFBEB] p-10 text-center space-y-4">
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border-2 border-[#20243A] bg-[#FDE68A] text-4xl shadow-[4px_4px_0_#20243A]">🛠️</div>
+          <span class="inline-block rounded-full bg-amber-200 px-4 py-1 text-xs font-black text-amber-950">TẠM NGỪNG TIẾP NHẬN TÀI LIỆU</span>
+          <h1 class="text-3xl font-black text-[#20243A]">HỆ THỐNG ĐANG BẢO TRÌ MÁY IN</h1>
+          <p id="oml-msg" class="text-sm font-medium text-[#777B91]"></p>
+          <div id="oml-eta-box" class="hidden inline-block rounded-xl border border-amber-400 bg-white px-4 py-2 text-xs font-extrabold text-[#20243A]">
+            ⏰ Dự kiến hoạt động lại: <span id="oml-eta" class="text-[#5865F2]"></span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-3">
+            <button onclick="showPage('track')" class="grad-primary rounded-2xl px-6 py-3 text-xs font-extrabold text-white shadow-md">📦 Tra cứu đơn đã đặt</button>
+            <button onclick="showPage('contact')" class="rounded-2xl border-2 border-[#20243A] bg-white px-6 py-3 text-xs font-extrabold text-[#20243A]">💬 Liên hệ hỗ trợ</button>
+          </div>
+        </div>
+      </div>
+
       <div
         id="drop-zone"
         ondragover="handleDragOver(event)"
@@ -254,19 +277,14 @@
             <input id="co-location" required placeholder="Địa điểm nhận cụ thể *" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs" />
             <input id="co-notes" placeholder="Ghi chú thêm cho cửa hàng..." class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs" />
 
-            <!-- CHỌN PHƯƠNG THỨC THANH TOÁN & QR VIETQR -->
             <div class="space-y-2 rounded-2xl border-2 border-indigo-100 bg-[#F8F9FF] p-3.5 text-xs">
               <strong class="block text-[#20243A]">💳 Phương thức thanh toán:</strong>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="pm-btn-qr" onclick="setPaymentMethod('VIETQR')" class="rounded-xl border-2 border-[#5865F2] bg-white py-2 font-extrabold text-[#5865F2]">🏦 Chuyển khoản QR</button>
                 <button type="button" id="pm-btn-cod" onclick="setPaymentMethod('COD')" class="rounded-xl border-2 border-slate-200 bg-white py-2 font-bold text-[#777B91]">💵 Tiền mặt (COD)</button>
               </div>
-
-              <!-- Khung QR VietQR động -->
               <div id="checkout-qr-box" class="mt-2 rounded-2xl border-2 border-[#20243A] bg-white p-4 text-center space-y-2 shadow-[4px_4px_0_#A78BFA]">
-                <div class="flex items-center justify-center gap-2 text-[11px] font-black text-[#5865F2]">
-                  <span>VIETQR</span> • <span class="text-rose-600">MB BANK (QUÂN ĐỘI)</span> • <span class="text-emerald-600">NAPAS 247</span>
-                </div>
+                <div class="flex items-center justify-center gap-2 text-[11px] font-black text-[#5865F2]"><span>VIETQR</span> • <span class="text-rose-600">MB BANK (QUÂN ĐỘI)</span> • <span class="text-emerald-600">NAPAS 247</span></div>
                 <div id="checkout-qr-render" class="mx-auto flex justify-center"></div>
                 <div class="text-xs font-extrabold text-[#20243A]">LE PHAM HOANG ANH • <span id="qr-acc-lbl" class="text-[#5865F2]">0368853648</span></div>
                 <div class="text-[11px] text-[#777B91]">Số tiền: <strong id="qr-amt-lbl" class="text-[#5865F2]">0đ</strong> • ND: <strong id="qr-memo-lbl" class="text-[#20243A]">PRINTMATE</strong></div>
@@ -284,22 +302,18 @@
         </div>
       </div>
 
-      <!-- Màn hình đặt hàng thành công + QR thanh toán đơn hàng -->
       <div id="order-success-panel" class="hidden mx-auto max-w-2xl">
         <div class="neo-card rounded-[32px] p-8 text-center space-y-4">
           <div class="text-5xl">✅</div>
           <h2 class="text-3xl font-black text-[#20243A]">ĐẶT IN THÀNH CÔNG!</h2>
           <div class="inline-block rounded-2xl bg-[#F8F9FF] px-6 py-3 text-xl font-black text-[#5865F2]">Mã đơn: #<span id="os-code"></span></div>
           <p id="os-summary" class="text-sm text-[#777B91]"></p>
-
-          <!-- QR Thanh toán gắn đúng mã đơn vừa tạo -->
           <div id="os-vietqr-panel" class="hidden mx-auto max-w-sm rounded-2xl border-2 border-[#20243A] bg-[#F8F9FF] p-5 space-y-2">
             <div class="text-xs font-black text-[#5865F2]">QUÉT MÃ VIETQR ĐỂ THANH TOÁN ĐƠN HÀNG</div>
             <div id="os-qr-render" class="flex justify-center"></div>
             <div class="text-xs font-bold text-[#20243A]">MB Bank: <span id="os-qr-acc">0368853648</span> • <span id="os-qr-owner">LE PHAM HOANG ANH</span></div>
             <div class="text-xs text-[#777B91]">Nội dung CK: <strong id="os-qr-memo" class="text-[#5865F2]"></strong></div>
           </div>
-
           <div id="os-email-status" class="rounded-xl p-3 text-xs font-bold"></div>
           <div class="flex justify-center gap-3 pt-2">
             <button onclick="resetOrderPage()" class="grad-primary rounded-xl px-6 py-3 text-xs font-extrabold text-white">Đặt đơn mới</button>
@@ -370,6 +384,35 @@
           </div>
         </div>
 
+        <!-- BẢNG ĐIỀU KHIỂN BẢO TRÌ MÁY IN (NGAY ĐẦU TRANG ADMIN) -->
+        <div id="adm-maint-card" class="rounded-3xl border-2 border-[#20243A] bg-white p-6 shadow-[6px_6px_0_#FDE68A] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span id="adm-maint-badge" class="inline-block rounded-full bg-[#A7F3D0] px-3 py-1 text-xs font-black text-emerald-950">🟢 MÁY IN ĐANG HOẠT ĐỘNG BÌNH THƯỜNG</span>
+              <h2 class="mt-1 text-lg font-black text-[#20243A]">🛠️ BÁO LỖI MÁY IN & CHẾ ĐỘ BẢO TRÌ</h2>
+              <p class="text-xs text-[#777B91]">Khi bật bảo trì, trang Đặt in sẽ tự động khóa lại và thông báo cho học sinh biết không thể nhận thêm tài liệu.</p>
+            </div>
+            <button id="adm-maint-toggle-btn" onclick="toggleMaintenanceMode()" class="rounded-2xl border-2 border-[#20243A] bg-[#FDE68A] px-5 py-3 text-xs font-black text-[#20243A] shadow-[3px_3px_0_#20243A] transition hover:-translate-y-0.5">
+              🛠️ BẬT BẢO TRÌ MÁY IN
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="text-[#777B91] py-1">Chọn nhanh lý do:</span>
+            <button type="button" onclick="setQuickMaintReason('Máy in đang bị kẹt giấy / bảo trì đầu phun, tạm thời chưa thể nhận thêm tài liệu.')" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[#5865F2] hover:bg-indigo-100">Kẹt giấy / Lỗi đầu phun</button>
+            <button type="button" onclick="setQuickMaintReason('Máy in tạm hết mực / vật tư giấy, đang chờ nạp bổ sung.')" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[#5865F2] hover:bg-indigo-100">Hết mực / Giấy</button>
+            <button type="button" onclick="setQuickMaintReason('Hệ thống đang quá tải số lượng đơn in trong ngày, tạm ngừng nhận tài liệu mới.')" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[#5865F2] hover:bg-indigo-100">Quá tải đơn</button>
+            <button type="button" onclick="setQuickMaintReason('Máy in đang bảo trì định kỳ để đảm bảo chất lượng bản in tốt nhất.')" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[#5865F2] hover:bg-indigo-100">Bảo trì định kỳ</button>
+          </div>
+
+          <div class="grid gap-3 md:grid-cols-12 text-xs">
+            <input id="adm-maint-msg" placeholder="Nhập thông báo hiển thị cho khách (VD: Máy in bị lỗi đầu phun, tạm ngừng nhận file...)" class="md:col-span-7 rounded-xl border-2 border-slate-200 px-3 py-2.5" />
+            <input id="adm-maint-eta" placeholder="Dự kiến xong (VD: 14:00 hôm nay)" class="md:col-span-3 rounded-xl border-2 border-slate-200 px-3 py-2.5" />
+            <button onclick="saveMaintenanceInfo()" class="md:col-span-2 rounded-xl bg-[#20243A] px-4 py-2.5 font-extrabold text-white">Lưu nội dung</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
         <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-6 text-center">
           <div class="neo-card rounded-2xl p-4"><strong id="ak-orders" class="block text-2xl text-[#5865F2]">0</strong><span class="text-xs text-[#777B91]">Tổng đơn</span></div>
           <div class="neo-card rounded-2xl p-4"><strong id="ak-rev" class="block text-xl text-emerald-600">0đ</strong><span class="text-xs text-[#777B91]">Doanh thu</span></div>
@@ -495,13 +538,115 @@
       EXTRA_LAMINATE: { label: "Ép plastic", price: 5000, unit: "đ/tờ" }
     };
 
-    // THÔNG TIN VIETQR MB BANK MẶC ĐỊNH TỪ ẢNH CỦA BẠN
+    // ====== BẢO TRÌ MÁY IN ======
+    function getMaintenanceCfg() {
+      const def = {
+        enabled: false,
+        message: "Máy in đang gặp sự cố kỹ thuật / bảo trì. Hệ thống tạm ngừng tiếp nhận tài liệu mới. Mong bạn thông cảm và quay lại sau!",
+        eta: ""
+      };
+      try { return { ...def, ...JSON.parse(localStorage.getItem("pm_maintenance_cfg") || "{}") }; }
+      catch { return def; }
+    }
+
+    function applyMaintenanceUI() {
+      const m = getMaintenanceCfg();
+      // 1. Banner toàn trang
+      const banner = document.getElementById("maintenance-banner");
+      banner.classList.toggle("hidden", !m.enabled);
+      document.getElementById("mb-msg").textContent = m.message;
+      const etaChip = document.getElementById("mb-eta");
+      if (m.eta) { etaChip.textContent = "Dự kiến: " + m.eta; etaChip.classList.remove("hidden"); }
+      else etaChip.classList.add("hidden");
+
+      // 2. Badge trên Trang chủ & Header CTA
+      const homeBadge = document.getElementById("home-printer-status-badge");
+      if (homeBadge) {
+        homeBadge.textContent = m.enabled ? "🛠️ ĐANG BẢO TRÌ" : "🟢 MÁY IN SẴN SÀNG";
+        homeBadge.className = "absolute -bottom-4 right-6 rounded-2xl border-2 border-[#20243A] px-3 py-1 text-xs font-black shadow-[3px_3px_0_#20243A] " + (m.enabled ? "bg-[#FDE68A] text-[#20243A]" : "bg-[#A7F3D0] text-[#20243A]");
+      }
+      const cta = document.getElementById("hdr-cta-btn");
+      if (cta) cta.textContent = m.enabled ? "🛠️ ĐANG BẢO TRÌ" : "ĐẶT IN NGAY";
+
+      // 3. Khóa trang Đặt in nếu đang bật bảo trì
+      const lockBox = document.getElementById("order-maintenance-lock");
+      const dropZone = document.getElementById("drop-zone");
+      const filesGrid = document.getElementById("files-grid");
+      const ws = document.getElementById("order-workspace");
+      const successVisible = !document.getElementById("order-success-panel").classList.contains("hidden");
+
+      if (m.enabled) {
+        lockBox.classList.remove("hidden");
+        document.getElementById("oml-msg").textContent = m.message;
+        const etaBox = document.getElementById("oml-eta-box");
+        if (m.eta) { document.getElementById("oml-eta").textContent = m.eta; etaBox.classList.remove("hidden"); }
+        else etaBox.classList.add("hidden");
+        dropZone.classList.add("hidden");
+        filesGrid.classList.add("hidden");
+        ws.classList.add("hidden");
+      } else {
+        lockBox.classList.add("hidden");
+        if (!successVisible) {
+          dropZone.classList.remove("hidden");
+          filesGrid.classList.remove("hidden");
+          renderOrderWorkspace();
+        }
+      }
+
+      // 4. Trạng thái trong Admin
+      const admBadge = document.getElementById("adm-maint-badge");
+      const admBtn = document.getElementById("adm-maint-toggle-btn");
+      const admCard = document.getElementById("adm-maint-card");
+      if (admBadge && admBtn && admCard) {
+        if (m.enabled) {
+          admBadge.textContent = "🛠️ ĐANG BẢO TRÌ (ĐÃ KHÓA NHẬN FILE)";
+          admBadge.className = "inline-block rounded-full bg-amber-300 px-3 py-1 text-xs font-black text-[#20243A]";
+          admBtn.textContent = "🟢 MỞ LẠI HOẠT ĐỘNG BÌNH THƯỜNG";
+          admBtn.className = "rounded-2xl border-2 border-[#20243A] bg-[#A7F3D0] px-5 py-3 text-xs font-black text-emerald-950 shadow-[3px_3px_0_#20243A]";
+          admCard.className = "rounded-3xl border-2 border-[#20243A] bg-[#FFFBEB] p-6 shadow-[6px_6px_0_#F59E0B] space-y-4";
+        } else {
+          admBadge.textContent = "🟢 MÁY IN ĐANG HOẠT ĐỘNG BÌNH THƯỜNG";
+          admBadge.className = "inline-block rounded-full bg-[#A7F3D0] px-3 py-1 text-xs font-black text-emerald-950";
+          admBtn.textContent = "🛠️ BẬT BẢO TRÌ MÁY IN";
+          admBtn.className = "rounded-2xl border-2 border-[#20243A] bg-[#FDE68A] px-5 py-3 text-xs font-black text-[#20243A] shadow-[3px_3px_0_#20243A]";
+          admCard.className = "rounded-3xl border-2 border-[#20243A] bg-white p-6 shadow-[6px_6px_0_#FDE68A] space-y-4";
+        }
+      }
+    }
+
+    function setQuickMaintReason(txt) {
+      document.getElementById("adm-maint-msg").value = txt;
+    }
+
+    function saveMaintenanceInfo() {
+      const m = getMaintenanceCfg();
+      const msg = document.getElementById("adm-maint-msg").value.trim();
+      const eta = document.getElementById("adm-maint-eta").value.trim();
+      if (msg) m.message = msg;
+      m.eta = eta;
+      localStorage.setItem("pm_maintenance_cfg", JSON.stringify(m));
+      applyMaintenanceUI();
+      toast("Đã lưu thông báo bảo trì!");
+    }
+
+    function toggleMaintenanceMode() {
+      const m = getMaintenanceCfg();
+      const msgInput = document.getElementById("adm-maint-msg").value.trim();
+      const etaInput = document.getElementById("adm-maint-eta").value.trim();
+      m.enabled = !m.enabled;
+      if (msgInput) m.message = msgInput;
+      m.eta = etaInput;
+      localStorage.setItem("pm_maintenance_cfg", JSON.stringify(m));
+      applyMaintenanceUI();
+      toast(m.enabled ? "🛠️ Đã BẬT chế độ bảo trì – Tạm ngừng nhận tài liệu!" : "🟢 Đã TẮT bảo trì – Web nhận đơn bình thường!");
+    }
+
+    // VIETQR MB BANK
     function getBankConfig() {
       const def = { bin: "970422", acc: "0368853648", name: "LE PHAM HOANG ANH" };
       try { return { ...def, ...JSON.parse(localStorage.getItem("pm_bank_cfg") || "{}") }; }
       catch { return def; }
     }
-
     function crc16ccitt(str) {
       let crc = 0xFFFF;
       for (let i = 0; i < str.length; i++) {
@@ -520,7 +665,6 @@
         (cleanMemo ? tlv("62", tlv("08", cleanMemo)) : "") + "6304";
       return raw + crc16ccitt(raw);
     }
-
     function renderVietQRInto(containerId, amount, memo, size = 185) {
       const box = document.getElementById(containerId); if (!box) return;
       const bank = getBankConfig();
@@ -531,8 +675,7 @@
         return `<div class="inline-block rounded-xl border-2 border-[#5865F2] bg-white p-2">${qr.createSvgTag({ scalable: true, margin: 2 }).replace("<svg ", `<svg width="${size}" height="${size}" `)}</div>`;
       };
       box.innerHTML = `<img src="${imgUrl}" alt="VietQR MB Bank" style="max-width:${size + 35}px" class="mx-auto rounded-xl border border-indigo-100 shadow-sm" />`;
-      const imgEl = box.querySelector("img");
-      imgEl.onerror = () => { box.innerHTML = fallbackSvg(); };
+      box.querySelector("img").onerror = () => { box.innerHTML = fallbackSvg(); };
     }
 
     function toast(msg, type = "ok") {
@@ -540,7 +683,6 @@
       el.className = "rounded-2xl border-2 px-4 py-3 text-xs font-bold shadow-xl " + (type === "err" ? "border-rose-400 bg-rose-50 text-rose-800" : "border-[#5865F2] bg-white text-[#20243A]");
       el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 4200);
     }
-
     async function sha256(str) {
       if (window.crypto?.subtle) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""); }
       let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return "fnv_" + (h >>> 0).toString(16);
@@ -564,6 +706,7 @@
       }
       if (page === "pricing") renderPricingTable();
       if (page === "admin") checkAdminView();
+      applyMaintenanceUI();
     }
 
     // INDEXEDDB
@@ -616,6 +759,10 @@
     }
 
     async function processUploadFile(file, replaceId = null) {
+      if (getMaintenanceCfg().enabled) {
+        applyMaintenanceUI();
+        return toast("Hệ thống đang bảo trì máy in, không thể nhận thêm tài liệu!", "err");
+      }
       const ext = file.name.split(".").pop()?.toLowerCase() || "";
       if (!SUPPORTED_EXTS.includes(ext)) return toast(`Định dạng .${ext} không được hỗ trợ!`, "err");
       const maxMB = getMaxMB();
@@ -713,7 +860,7 @@
     function retryUpload(id) { const f = uploadedItems.find(x => x.localId === id); if (f?.fileObj) processUploadFile(f.fileObj, id); }
     function replaceFile(e, id) { const f = e.target.files[0]; if (f) processUploadFile(f, id); }
 
-    // TÍNH TOÁN & VIETQR THANH TOÁN
+    // TÍNH TOÁN & VIETQR
     function parsePageRange(rangeStr, totalPages) {
       const clean = (rangeStr || "").trim().toLowerCase();
       if (!clean || clean === "all" || clean === "toàn bộ") return { count: totalPages };
@@ -762,12 +909,7 @@
       document.getElementById("checkout-qr-box").classList.toggle("hidden", m !== "VIETQR");
       if (m === "VIETQR") renderCheckoutQR();
     }
-
-    function getCheckoutMemo() {
-      const phone = (document.getElementById("co-phone")?.value || "").replace(/\D/g, "");
-      return phone ? `PRINTMATE ${phone}` : "PRINTMATE";
-    }
-
+    function getCheckoutMemo() { const p = (document.getElementById("co-phone")?.value || "").replace(/\D/g, ""); return p ? `PRINTMATE ${p}` : "PRINTMATE"; }
     function renderCheckoutQR() {
       if (selectedPayMethod !== "VIETQR") return;
       const bank = getBankConfig(), memo = getCheckoutMemo();
@@ -776,25 +918,22 @@
       document.getElementById("qr-memo-lbl").textContent = memo;
       renderVietQRInto("checkout-qr-render", currentCartAmount, memo, 175);
     }
-
     function copyBankAcc() { navigator.clipboard.writeText(getBankConfig().acc); toast("Đã sao chép STK: " + getBankConfig().acc); }
-    function copyQRCurrentMemo() { const m = getCheckoutMemo(); navigator.clipboard.writeText(m); toast("Đã sao chép nội dung CK: " + m); }
+    function copyQRCurrentMemo() { const m = getCheckoutMemo(); navigator.clipboard.writeText(m); toast("Đã sao chép ND CK: " + m); }
     function downloadCheckoutQR() {
-      const bank = getBankConfig(), memo = getCheckoutMemo();
-      const payload = buildVietQRPayload(bank.bin, bank.acc, currentCartAmount, memo);
+      const bank = getBankConfig(), memo = getCheckoutMemo(), payload = buildVietQRPayload(bank.bin, bank.acc, currentCartAmount, memo);
       const qr = qrcode(0, "M"); qr.addData(payload); qr.make();
       const cnt = qr.getModuleCount(), sc = 8, pd = 24, c = document.createElement("canvas");
       c.width = cnt * sc + pd * 2; c.height = cnt * sc + pd * 2 + 36; const ctx = c.getContext("2d");
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#20243A";
       for (let r = 0; r < cnt; r++) for (let col = 0; col < cnt; col++) if (qr.isDark(r, col)) ctx.fillRect(pd + col * sc, pd + r * sc, sc, sc);
-      ctx.fillStyle = "#5865F2"; ctx.font = "bold 12px Arial"; ctx.textAlign = "center";
-      ctx.fillText(`MB ${bank.acc} - ${currentCartAmount.toLocaleString("vi-VN")}d`, c.width / 2, c.height - 12);
+      ctx.fillStyle = "#5865F2"; ctx.font = "bold 12px Arial"; ctx.textAlign = "center"; ctx.fillText(`MB ${bank.acc} - ${currentCartAmount.toLocaleString("vi-VN")}d`, c.width / 2, c.height - 12);
       const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "PRINTMATE-VietQR.png"; a.click();
     }
 
     function renderOrderWorkspace() {
       const readyList = uploadedItems.filter(x => x.status === "ready"), ws = document.getElementById("order-workspace");
-      if (!readyList.length) { ws.classList.add("hidden"); return; }
+      if (!readyList.length || getMaintenanceCfg().enabled) { ws.classList.add("hidden"); return; }
       ws.classList.remove("hidden");
       const it = readyList.find(x => x.localId === activeItemId) || readyList[0]; activeItemId = it.localId;
 
@@ -864,6 +1003,10 @@
 
     async function submitOrder(e) {
       e.preventDefault();
+      if (getMaintenanceCfg().enabled) {
+        applyMaintenanceUI();
+        return toast("Hệ thống đang bảo trì máy in, tạm ngừng nhận đơn mới!", "err");
+      }
       const readyList = uploadedItems.filter(x => x.status === "ready");
       if (!readyList.length) return toast("Vui lòng tải lên ít nhất 1 tài liệu!", "err");
       const pricesObj = getPrices(), itemsData = [];
@@ -915,7 +1058,7 @@
       toast(`Đặt đơn #${order.orderCode} thành công!`);
     }
 
-    function resetOrderPage() { uploadedItems = []; activeItemId = null; document.getElementById("drop-zone").classList.remove("hidden"); document.getElementById("files-grid").classList.remove("hidden"); document.getElementById("order-success-panel").classList.add("hidden"); renderFilesGrid(); renderOrderWorkspace(); }
+    function resetOrderPage() { uploadedItems = []; activeItemId = null; document.getElementById("order-success-panel").classList.add("hidden"); applyMaintenanceUI(); renderFilesGrid(); renderOrderWorkspace(); }
 
     function renderPricingTable() { const p = getPrices(); document.getElementById("public-pricing-tbody").innerHTML = Object.keys(p).map(k => `<tr class="border-t border-indigo-50"><td class="p-4 font-bold">${p[k].label}</td><td class="p-4 text-right font-black text-[#5865F2]">${p[k].price.toLocaleString("vi-VN")} ${p[k].unit}</td></tr>`).join(""); }
     function openTrackWithCode(c) { showPage("track"); document.getElementById("track-code-input").value = c; lookupOrder(); }
@@ -942,6 +1085,11 @@
 
     let revChartObj = null;
     async function renderAdmin() {
+      const m = getMaintenanceCfg();
+      document.getElementById("adm-maint-msg").value = m.message;
+      document.getElementById("adm-maint-eta").value = m.eta || "";
+      applyMaintenanceUI();
+
       const [orders, logs, contacts] = await Promise.all([dbAll("orders"), dbAll("email_logs"), dbAll("contacts")]);
       const validOrders = orders.filter(o => o.status !== "Đã hủy");
       document.getElementById("ak-orders").textContent = orders.length;
@@ -982,12 +1130,7 @@
       document.getElementById("adm-contacts-list").innerHTML = contacts.map(c => `<div class="rounded-xl border p-2.5"><strong>${c.name}</strong> (${c.email}): ${c.message}</div>`).join("") || "Chưa có liên hệ.";
     }
 
-    async function toggleOrderPaid(orderId) {
-      const o = await dbGet("orders", orderId); if (!o) return;
-      o.paymentStatus = o.paymentStatus === "Đã thanh toán" ? "Chưa thanh toán" : "Đã thanh toán";
-      await dbPut("orders", o); await renderAdmin(); toast(`#${o.orderCode}: ${o.paymentStatus}`);
-    }
-
+    async function toggleOrderPaid(orderId) { const o = await dbGet("orders", orderId); if (!o) return; o.paymentStatus = o.paymentStatus === "Đã thanh toán" ? "Chưa thanh toán" : "Đã thanh toán"; await dbPut("orders", o); await renderAdmin(); toast(`#${o.orderCode}: ${o.paymentStatus}`); }
     async function renderRevenueChart(mode) {
       const orders = (await dbAll("orders")).filter(o => o.status !== "Đã hủy"), groups = {};
       orders.forEach(o => { const d = new Date(o.createdAt); const k = mode === "month" ? `${d.getMonth()+1}/${d.getFullYear()}` : mode === "week" ? `Tuần ${Math.ceil(d.getDate()/7)}/${d.getMonth()+1}` : d.toLocaleDateString("vi-VN"); groups[k] = (groups[k] || 0) + o.totalAmount; });
@@ -998,13 +1141,11 @@
     async function updateOrderStatus(orderId, newStatus) { const o = await dbGet("orders", orderId); if (!o) return; o.status = newStatus; o.history.push({ status: newStatus, at: new Date().toISOString() }); await dbPut("orders", o); if (o.email) await deliverOrderEmail(o, "CUSTOMER", o.email, `[PRINTMATE] Cập nhật đơn #${o.orderCode}: ${newStatus}`, `<p>Đơn #${o.orderCode}: ${newStatus}</p>`, `Đơn #${o.orderCode} vừa chuyển sang trạng thái: ${newStatus}`); await renderAdmin(); toast(`Đã cập nhật #${o.orderCode} → ${newStatus}`); }
     function updatePriceKey(k, val) { const c = JSON.parse(localStorage.getItem("pm_prices") || "{}"); c[k] = { ...getPrices()[k], price: Math.max(0, Number(val) || 0) }; localStorage.setItem("pm_prices", JSON.stringify(c)); toast("Đã cập nhật đơn giá!"); }
     function saveMaxMB() { localStorage.setItem("pm_max_mb", String(Math.max(1, Number(document.getElementById("adm-max-mb").value) || 30))); toast("Đã lưu giới hạn MB!"); }
-
     function saveSystemConfig() {
       localStorage.setItem("pm_email_cfg", JSON.stringify({ ejsSvc: document.getElementById("cfg-ejs-svc").value.trim(), ejsTpl: document.getElementById("cfg-ejs-tpl").value.trim(), ejsPub: document.getElementById("cfg-ejs-pub").value.trim(), backendUrl: document.getElementById("cfg-backend-url").value.trim() }));
       localStorage.setItem("pm_bank_cfg", JSON.stringify({ bin: document.getElementById("cfg-bank-bin").value.trim() || "970422", acc: document.getElementById("cfg-bank-acc").value.trim() || "0368853648", name: document.getElementById("cfg-bank-name").value.trim() || "LE PHAM HOANG ANH" }));
       toast("Đã lưu cấu hình Email & VietQR!");
     }
-
     async function sendTestEmail() {
       saveSystemConfig();
       const dummy = { id: "TEST", orderCode: "TEST-001", customerName: "Admin Test", totalAmount: 0, status: "Kiểm tra" };
@@ -1013,7 +1154,6 @@
       else toast("Gửi thử thất bại: " + res.errorMessage, "err");
       renderAdmin();
     }
-
     async function retryEmailLog(logId) {
       const log = await dbGet("email_logs", logId); if (!log) return;
       const o = await dbGet("orders", log.orderId) || { id: log.orderId, orderCode: log.orderCode, customerName: "Khách", totalAmount: 0, status: "" };
@@ -1021,11 +1161,10 @@
       if (res.status === "SENT") toast("✅ Đã gửi lại email thành công!"); else toast("Vẫn lỗi: " + res.errorMessage, "err");
       renderAdmin();
     }
-
     async function changeAdminPassword() { const np = document.getElementById("adm-new-pass").value; if (np.length < 6) return toast("Tối thiểu 6 ký tự!", "err"); localStorage.setItem("pm_adm_hash", await sha256("pm_salt_" + np)); document.getElementById("adm-new-pass").value = ""; toast("Đã đổi mật khẩu Admin!"); }
     async function cleanupExpiredFiles() { const now = new Date(), files = await dbAll("files"), orders = await dbAll("orders"), used = new Set(orders.flatMap(o => o.items.map(i => i.fileId))); let n = 0; for (const f of files) if (new Date(f.expiresAt) < now && !used.has(f.id)) { await dbDel("files", f.id); n++; } toast(`Đã dọn ${n} file hết hạn!`); }
 
-    openDB();
+    openDB().then(() => applyMaintenanceUI());
   </script>
 </body>
 </html>
